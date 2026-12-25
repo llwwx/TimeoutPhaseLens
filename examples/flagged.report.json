@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "requests": 1,
+    "flagged": 1,
+    "deadline_exhausted": 1,
+    "early_timeout": 0
+  },
+  "details": {
+    "categories": {
+      "deadline_exhausted": 1
+    },
+    "requests": [
+      {
+        "id": "x",
+        "category": "deadline_exhausted",
+        "elapsed_ms": 100.0,
+        "crossing_phase": "server",
+        "phases": [
+          {
+            "phase": "connection",
+            "duration_ms": 20.0,
+            "fraction_of_deadline": 0.2
+          },
+          {
+            "phase": "server",
+            "duration_ms": 80.0,
+            "fraction_of_deadline": 0.8
+          }
+        ]
+      }
+    ]
+  }
+}
