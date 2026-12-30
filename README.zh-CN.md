@@ -66,7 +66,7 @@ timeoutphaselens examples/flagged.json
 
 ## 工作原理
 
-requests 逐项给出 id、正值 deadline_ms、outcome 和 phases。阶段从零开始连续记录 start_ms、end_ms 与唯一名称，按阶段定位截止点。
+先核对排队、连接、服务端、响应和客户端各阶段的计时是否连续，再计算各阶段的预算占用并定位跨过截止时间的阶段。区分提前报告超时与实测总时长耗尽预算。
 
 ## 集成示例
 
@@ -109,7 +109,7 @@ timeoutphaselens examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`requests` 的每项包含 `id`、正数 `deadline_ms`、结果 `outcome`（`ok`、`timeout` 或 `error`）和阶段列表 `phases`。各阶段的 `name` 不重复，`start_ms` 和 `end_ms` 从零起连续记录，时长不得为负。可用 `tolerance_ms` 设置时间容差。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -144,11 +144,11 @@ timeoutphaselens [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-仅适用串行计时，跨越截止时间不能直接证明根因。
+只适用连续串行阶段，不处理重叠区间或分布式时钟校准。跨过截止时间的位置无法直接证明根因。早于总期限的超时可能来自底层组件。
 
-## 扩展示例
+## 采集本地阶段耗时
 
-以下代码使用本地时钟记录阶段耗时。
+以下示例只运行本地计算。辅助类使用单调纳秒时钟，将上一个阶段结束后到当前阶段结束之间的时间全部计入当前阶段，包括两个阶段之间的额外开销。因此各阶段应尽量紧邻。
 
 ```python
 from timeoutphaselens import PhaseCapture, analyze
@@ -162,6 +162,10 @@ with capture.phase("server"):
 record = capture.finish("ok")
 print(analyze({"requests": [record]}, Path(".")))
 ```
+
+## 相关工作
+
+[OpenTelemetry 链路追踪](https://opentelemetry.io/docs/concepts/signals/traces/)可以描述多个跨度（span）及其关系。TimeoutPhaseLens 以单个请求的截止时间和连续串行阶段为基础。只有导出的跨度满足这一计时模型时，才适合转换为本工具的输入。
 
 ## 开发验证
 
