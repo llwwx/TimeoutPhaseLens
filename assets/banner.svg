@@ -1,28 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="en">
-<title>TimeoutPhaseLens · Attribute deadline exhaustion to measured serial phases without conflating errors.</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#b9acff" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#b9acff" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#b9acff" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#b9acff" text-anchor="start">LATENCY</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">TimeoutPhaseLens</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">Attribute deadline exhaustion to measured</text>
-<text x="40" y="182" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">serial phases without conflating errors.</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="109" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="242.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Local CLI</text>
-<rect x="309" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="341.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#b9acff"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">Example comparison</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">flagged</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">Pass</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">Review</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+<title id="title">TimeoutPhaseLens</title>
+<desc id="desc">On time overall. Slow on the server.</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="350.00" rx="0" fill="#e9f1f9" stroke="none" stroke-width="1" />
+<rect x="0.00" y="0.00" width="429.00" height="350.00" rx="0" fill="#0e2a4a" stroke="none" stroke-width="1" />
+<rect x="204.00" y="27.00" width="22.00" height="34.00" rx="4" fill="#e8ad36" stroke="none" stroke-width="1" />
+<rect x="188.00" y="14.00" width="54.00" height="19.00" rx="5" fill="#e8ad36" stroke="none" stroke-width="1" />
+<path d="M318.00 85.00 L338.00 65.00" fill="none" stroke="#e9f1f9" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="215.00" cy="190.00" r="134.00" fill="#e9f1f9" stroke="#0e578f" stroke-width="7" />
+<circle cx="215.00" cy="190.00" r="111.00" fill="#f6f9fc" stroke="#0e2a4a" stroke-width="2" />
+<path d="M303.00 190.00 L319.00 190.00" fill="none" stroke="#0e2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M310.47 200.03 L318.43 200.87" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M308.90 209.96 L316.73 211.62" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M306.30 219.67 L313.91 222.14" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M302.70 229.05 L310.01 232.30" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M291.21 234.00 L305.07 242.00" fill="none" stroke="#0e2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M292.67 246.43 L299.14 251.13" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M286.34 254.24 L292.29 259.59" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M279.24 261.34 L284.59 267.29" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M271.43 267.67 L276.13 274.14" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M259.00 266.21 L267.00 280.07" fill="none" stroke="#0e2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M254.05 277.70 L257.30 285.01" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M244.67 281.30 L247.14 288.91" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M234.96 283.90 L236.62 291.73" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M225.03 285.47 L225.87 293.43" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M215.00 278.00 L215.00 294.00" fill="none" stroke="#0e2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M204.97 285.47 L204.13 293.43" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M195.04 283.90 L193.38 291.73" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M185.33 281.30 L182.86 288.91" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M175.95 277.70 L172.70 285.01" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M171.00 266.21 L163.00 280.07" fill="none" stroke="#0e2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M158.57 267.67 L153.87 274.14" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M150.76 261.34 L145.41 267.29" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M143.66 254.24 L137.71 259.59" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M137.33 246.43 L130.86 251.13" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M138.79 234.00 L124.93 242.00" fill="none" stroke="#0e2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M127.30 229.05 L119.99 232.30" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M123.70 219.67 L116.09 222.14" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M121.10 209.96 L113.27 211.62" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M119.53 200.03 L111.57 200.87" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M127.00 190.00 L111.00 190.00" fill="none" stroke="#0e2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M119.53 179.97 L111.57 179.13" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M121.10 170.04 L113.27 168.38" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M123.70 160.33 L116.09 157.86" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M127.30 150.95 L119.99 147.70" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M138.79 146.00 L124.93 138.00" fill="none" stroke="#0e2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M137.33 133.57 L130.86 128.87" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M143.66 125.76 L137.71 120.41" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M150.76 118.66 L145.41 112.71" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M158.57 112.33 L153.87 105.86" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M171.00 113.79 L163.00 99.93" fill="none" stroke="#0e2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M175.95 102.30 L172.70 94.99" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M185.33 98.70 L182.86 91.09" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M195.04 96.10 L193.38 88.27" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M204.97 94.53 L204.13 86.57" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M215.00 102.00 L215.00 86.00" fill="none" stroke="#0e2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M225.03 94.53 L225.87 86.57" fill="none" stroke="#0e2a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M234.96 96.10 L236.62 88.27" fill="none" stroke="#a83222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M244.67 98.70 L247.14 91.09" fill="none" stroke="#a83222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M254.05 102.30 L257.30 94.99" fill="none" stroke="#a83222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M259.00 113.79 L267.00 99.93" fill="none" stroke="#a83222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M271.43 112.33 L276.13 105.86" fill="none" stroke="#a83222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M279.24 118.66 L284.59 112.71" fill="none" stroke="#a83222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M286.34 125.76 L292.29 120.41" fill="none" stroke="#a83222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M292.67 133.57 L299.14 128.87" fill="none" stroke="#a83222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M291.21 146.00 L305.07 138.00" fill="none" stroke="#a83222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M302.70 150.95 L310.01 147.70" fill="none" stroke="#a83222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M306.30 160.33 L313.91 157.86" fill="none" stroke="#a83222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M308.90 170.04 L316.73 168.38" fill="none" stroke="#a83222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M310.47 179.97 L318.43 179.13" fill="none" stroke="#a83222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M215 108 A82 82 0 1 1 133 190" fill="none" stroke="#0e578f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M215.00 190.00 L156.00 161.00" fill="none" stroke="#a83222" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="215.00" cy="190.00" r="11.00" fill="#0e2a4a" stroke="none" stroke-width="1" />
+<text x="478.0" y="65.0" fill="#0e578f" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >REQUEST TRACING  /  MILLISECONDS</text>
+<text x="474.0" y="171.0" fill="#0e2a4a" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="72.00" font-weight="700" text-anchor="start" letter-spacing="-2" xml:space="preserve" >TimeoutPhaseLens</text>
+<text x="474.0" y="230.0" fill="#0e2a4a" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="34.00" font-weight="520" text-anchor="start" letter-spacing="-0.6" xml:space="preserve" >On time overall. Slow on the server.</text>
+<text x="479.0" y="304.0" fill="#a83222" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >150 / 200 ms      +20 ms</text>
 </svg>

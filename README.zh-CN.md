@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="TimeoutPhaseLens · 串行阶段计时、超时边界定位与真实本地遥测采集" width="100%">
-
-**请求按时完成时，也能找出超过局部预算的阶段。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
-
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/TimeoutPhaseLens/actions/workflows/ci.yml)
 
-[快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
+<img src="assets/banner.zh-CN.svg" alt="TimeoutPhaseLens · 请求按时完成，服务端阶段却超时" width="100%">
+
+**核对请求追踪中的整体截止时间与分阶段耗时，定位按时返回的请求里超限的具体阶段。**
+
+[交互演示](#交互演示) · [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
 
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+## 一分钟试跑
 
 请求总耗时 150 毫秒，低于 200 毫秒期限。服务端阶段耗时 100 毫秒，超过 80 毫秒预算 20 毫秒。原始分类依然是按时完成。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python timeoutphaselens.py examples/phase-limits.json --json
@@ -22,11 +22,20 @@ python timeoutphaselens.py examples/phase-limits.json --json
 
 [输入](examples/phase-limits.json) → [完整报告](examples/phase-limits.report.json)，`REVIEW`，退出码 `1`。
 
+<img src="assets/concept.zh-CN.svg" alt="请求总耗时 150 毫秒，低于 200 毫秒截止时间。服务端耗时 100 毫秒，超过 80 毫秒限额 20 毫秒。" width="100%">
+
+> 优先查看服务端阶段。队列阶段配置了上限却没有观测值，无法确认实际耗时。
+
+<details>
+<summary>查看 JSON 示例</summary>
+
 报告中的 `summary`
 
 ```json
 {"requests":1,"flagged":1,"deadline_exhausted":0,"early_timeout":0,"phase_overruns":1}
 ```
+
+</details>
 
 ## 总期限与分阶段预算
 
@@ -34,7 +43,13 @@ python timeoutphaselens.py examples/phase-limits.json --json
 
 `flagged` 按受影响请求去重，`phase_overruns` 统计所有超限项。原有结果分类独立保留。只支持连续串行计时，阶段超限本身不能证明超时原因。
 
-在本地打开[交互示例](demo/index.html)，选择 **Phase limits** 即可修改输入并重算。
+## 交互演示
+
+在本地打开 [demo/index.html](demo/index.html)，点击右上角的 **简体中文**。页面默认载入 **阶段限额** 样例。
+
+把服务端限额从 80 毫秒改成 100 毫秒。恰好达到上限时通过，队列耗时仍然未知。
+
+<img src="assets/browser.png" alt="把请求的整体截止时间和各阶段的耗时上限分开核对。" width="100%">
 
 ## 为什么用 TimeoutPhaseLens
 
@@ -42,11 +57,13 @@ python timeoutphaselens.py examples/phase-limits.json --json
 - 阶段之间存在未解释的空档。
 - 下层超时提前触发。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · flagged" width="100%">
+## 工作原理
+
+先核对排队、连接、服务端、响应和客户端各阶段的计时是否连续，再计算各阶段的预算占用并定位跨过截止时间的阶段。区分提前报告超时与实测总时长耗尽预算。
 
 ## 快速开始
 
-下载仓库后，在浏览器中打开 [demo/index.html](demo/index.html)，可选择内置样例或直接修改输入。
+也可以打开 [demo/index.html](demo/index.html)，切换到中文后任选三组样例之一，或编辑 JSON 并点击 **重新分析**。
 
 在仓库根目录使用 **Python 3.11 或更高版本** 即可运行，只需标准库。
 
@@ -62,11 +79,7 @@ timeoutphaselens examples/clean.json --json
 timeoutphaselens examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="TimeoutPhaseLens 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-先核对排队、连接、服务端、响应和客户端各阶段的计时是否连续，再计算各阶段的预算占用并定位跨过截止时间的阶段。区分提前报告超时与实测总时长耗尽预算。
+<img src="assets/demo.zh-CN.svg" alt="TimeoutPhaseLens 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -168,6 +181,8 @@ print(analyze({"requests": [record]}, Path(".")))
 [OpenTelemetry 链路追踪](https://opentelemetry.io/docs/concepts/signals/traces/)可以描述多个跨度（span）及其关系。TimeoutPhaseLens 以单个请求的截止时间和连续串行阶段为基础。只有导出的跨度满足这一计时模型时，才适合转换为本工具的输入。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 
