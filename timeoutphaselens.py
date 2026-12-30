@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Attribute deadline exhaustion to measured serial phases without conflating errors."""
 
 from __future__ import annotations
 
@@ -43,6 +43,13 @@ def _object(pairs):
             raise ValueError(f"duplicate JSON key: {key}")
         result[key] = value
     return result
+
+
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
 
 
 def _constant(value):
@@ -114,6 +121,15 @@ def analyze(data, base_dir):
     bad = 0
     counts = {}
     names = ("queue", "connection", "server", "response", "client")
+    limits = {}
+    breaches = 0
+    if "phase_limits_ms" in data:
+        limits = data["phase_limits_ms"]
+        if not isinstance(limits, dict) or not limits or limits.keys() - set(names):
+            raise ValueError("phase_limits_ms must map known phases to durations")
+        limits = {k: num(value) for k, value in limits.items()}
+        if any(value < 0 for value in limits.values()):
+            raise ValueError("negative phase limit")
     for r in rows(data, "requests"):
         k = r["id"]
         deadline = num(r["deadline_ms"])
@@ -152,7 +168,19 @@ def analyze(data, base_dir):
             category = "late_success" if last > deadline + tol else "within_deadline"
         else:
             category = "other_error"
-        count = category not in ("within_deadline",)
+        excess = []
+        for part in parts:
+            name = part["phase"]
+            if name in limits and part["duration_ms"] > limits[name] + tol:
+                excess.append(
+                    {
+                        "phase": name,
+                        "limit_ms": limits[name],
+                        "over_by_ms": part["duration_ms"] - limits[name],
+                    }
+                )
+        breaches += len(excess)
+        count = category != "within_deadline" or bool(excess)
         bad += count
         counts[category] = counts.get(category, 0) + 1
         out.append(
@@ -164,9 +192,12 @@ def analyze(data, base_dir):
                 "phases": parts,
             }
         )
+        if limits:
+            out[-1]["phase_overruns"] = excess
+            out[-1]["unobserved_limits"] = sorted(limits.keys() - used)
     if not out:
         raise ValueError("need requests")
-    return report(
+    result = report(
         not bad,
         {
             "requests": len(out),
@@ -176,6 +207,9 @@ def analyze(data, base_dir):
         },
         {"categories": counts, "requests": out},
     )
+    if limits:
+        result["summary"]["phase_overruns"] = breaches
+    return result
 
 
 def main(argv=None):
@@ -189,12 +223,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

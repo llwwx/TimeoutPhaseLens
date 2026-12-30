@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="TimeoutPhaseLens · 串行阶段计时、超时边界定位与真实本地遥测采集" width="100%">
 
-**串行阶段计时、超时边界定位与真实本地遥测采集**
+**请求按时完成时，也能找出超过局部预算的阶段。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,30 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+请求总耗时 150 毫秒，低于 200 毫秒期限。服务端阶段耗时 100 毫秒，超过 80 毫秒预算 20 毫秒。原始分类依然是按时完成。
+
+```bash
+python timeoutphaselens.py examples/phase-limits.json --json
+```
+
+[输入](examples/phase-limits.json) → [完整报告](examples/phase-limits.report.json)，`REVIEW`，退出码 `1`。
+
+报告中的 `summary`
+
+```json
+{"requests":1,"flagged":1,"deadline_exhausted":0,"early_timeout":0,"phase_overruns":1}
+```
+
+## 总期限与分阶段预算
+
+在 `phase_limits_ms` 中为 `queue`、`connection`、`server`、`response`、`client` 的任意阶段设置非负时长。测量值大于上限加 `tolerance_ms` 才触发复核。`details.requests[].phase_overruns` 给出上限与完整超出量。没有记录的阶段列入 `unobserved_limits`，不推算其耗时。
+
+`flagged` 按受影响请求去重，`phase_overruns` 统计所有超限项。原有结果分类独立保留。只支持连续串行计时，阶段超限本身不能证明超时原因。
+
+在本地打开[交互示例](demo/index.html)，选择 **Phase limits** 即可修改输入并重算。
 
 ## 为什么用 TimeoutPhaseLens
 

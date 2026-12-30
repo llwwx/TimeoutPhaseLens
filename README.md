@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="TimeoutPhaseLens · Attribute deadline exhaustion to measured serial phases without conflating errors." width="100%">
 
-**Attribute deadline exhaustion to measured serial phases without conflating errors.**
+**Catch a slow phase even when the entire request finishes on time.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,30 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+The request finishes in 150 ms under a 200 ms deadline. The server phase alone takes 100 ms, exceeding its 80 ms allowance by 20 ms. The result stays classified as an on-time response.
+
+```bash
+python timeoutphaselens.py examples/phase-limits.json --json
+```
+
+[Input](examples/phase-limits.json) → [Full report](examples/phase-limits.report.json) · `REVIEW` · exit `1`.
+
+Reported `summary`
+
+```json
+{"requests":1,"flagged":1,"deadline_exhausted":0,"early_timeout":0,"phase_overruns":1}
+```
+
+## Deadline status and phase limits
+
+Use `phase_limits_ms` to set nonnegative durations for any of `queue`, `connection`, `server`, `response` and `client`. A measured duration must exceed its limit plus `tolerance_ms` to trigger review. The witness under `details.requests[].phase_overruns` gives the limit and the full excess. Unobserved phases appear in `unobserved_limits` and incur no assumed time.
+
+`flagged` counts affected requests once. `phase_overruns` counts all breached limits. The original outcome category is independent. Only contiguous serial measurements are supported. Local overruns do not establish the cause of a timeout.
+
+Open the [interactive demo](demo/index.html) locally and select **Phase limits** to edit and rerun this case.
 
 ## Why TimeoutPhaseLens?
 

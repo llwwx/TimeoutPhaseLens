@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "requests": 1,
+    "flagged": 1,
+    "deadline_exhausted": 0,
+    "early_timeout": 0,
+    "phase_overruns": 1
+  },
+  "details": {
+    "categories": {
+      "within_deadline": 1
+    },
+    "requests": [
+      {
+        "id": "x",
+        "category": "within_deadline",
+        "elapsed_ms": 150.0,
+        "crossing_phase": null,
+        "phases": [
+          {
+            "phase": "connection",
+            "duration_ms": 20.0,
+            "fraction_of_deadline": 0.1
+          },
+          {
+            "phase": "server",
+            "duration_ms": 100.0,
+            "fraction_of_deadline": 0.5
+          },
+          {
+            "phase": "response",
+            "duration_ms": 30.0,
+            "fraction_of_deadline": 0.15
+          }
+        ],
+        "phase_overruns": [
+          {
+            "phase": "server",
+            "limit_ms": 80.0,
+            "over_by_ms": 20.0
+          }
+        ],
+        "unobserved_limits": [
+          "queue"
+        ]
+      }
+    ]
+  }
+}
